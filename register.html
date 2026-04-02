@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>With Care - Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)),
+                url("care2.jpg") no-repeat right center;
+            background-size: cover;
+            position: relative;
+            color: white;
+        }
+
+        .logo-img {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 140px;
+            z-index: 2;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+        }
+
+        .top-right {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .join-btn {
+            background: #bde58a;
+            color: #0d5b59 !important;
+            padding: 9px 18px;
+            border-radius: 22px;
+            font-weight: 700 !important;
+        }
+
+        .register-card {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 430px;
+            padding: 34px 30px 28px;
+            border-radius: 28px;
+            background: rgba(78, 61, 56, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.24);
+            z-index: 2;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .subtext {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: rgba(255,255,255,0.96);
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            outline: none;
+            border-radius: 14px;
+            padding: 0 14px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.95);
+            color: #1f2937;
+        }
+
+        .register-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #19c2ff, #2f80ff);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .bottom-text {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 15px;
+            color: white;
+        }
+
+        .bottom-text a {
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover,
+        .top-right a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .register-card {
+                width: 92%;
+                max-width: 380px;
+                top: 58%;
+                padding: 28px 22px 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .top-right {
+                right: 20px;
+                gap: 14px;
+            }
+
+            .logo-img {
+                width: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="logo.png" class="logo-img" alt="With Care Logo">
+
+    <div class="top-right">
+        <a href="login.html">Log in</a>
+        <a href="register.html" class="join-btn">Join us</a>
+    </div>
+
+    <div class="register-card">
+        <h2>Join With Care</h2>
+        <div class="subtext">Create your account to access trusted care services</div>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="name">Name</label>
+                <input id="name" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter password">
+            </div>
+
+            <div class="input-group">
+                <label for="age">Age</label>
+                <input id="age" placeholder="Enter age">
+            </div>
+
+            <div class="input-group">
+                <label for="mobile">Mobile</label>
+                <input id="mobile" placeholder="Enter mobile number">
+            </div>
+
+            <div class="input-group">
+                <label for="country">Country</label>
+                <input id="country" placeholder="Enter country">
+            </div>
+
+            <div class="input-group full-width">
+                <label for="income">Annual Income</label>
+                <input id="income" placeholder="Enter annual income">
+            </div>
+        </div>
+
+        <button class="register-btn" onclick="register()">Register</button>
+
+        <div class="bottom-text">
+            Already user? <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            fetch("/register", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value,
+                    age: document.getElementById("age").value,
+                    mobile: document.getElementById("mobile").value,
+                    country: document.getElementById("country").value,
+                    income: document.getElementById("income").value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert("Registered Successfully");
+                window.location.href = "login.html";
+            });
+        }
+    </script>
+
+</body>
+</html>
